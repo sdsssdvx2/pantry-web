@@ -4,7 +4,7 @@
 
 ## 1. 이 저장소가 하는 일
 
-보유 식재료·레시피·요리 노트를 관리하고 지금 만들 수 있는 메뉴를 찾는 개인용 주방 사이트의 공개 소스 트리다. Cloudflare Worker(`src/`, 진입점 `src/access-entry.js`)와 정적 화면(`public/`), D1 스키마(`migrations/`)로 되어 있다(`wrangler.jsonc`). 실제 주방 데이터 대신 작은 샘플 데이터가 들어 있고, 루트의 `.kitchen-sample-data` 표시 파일이 있으면 운영 배포를 거부한다(`.kitchen-sample-data`, `scripts/sample-data.mjs`). 운영 배포는 별도 비공개 저장소에서 한다(`scripts/sample-data.mjs` 주석). 저장소는 공개(public)이고 커밋은 2026-11-15의 "Initial commit" 하나뿐이다(GitHub 저장소 설정·커밋 기록). 라이선스 없음, All rights reserved(`NOTICE`).
+보유 식재료·레시피·요리 노트를 관리하고 지금 만들 수 있는 메뉴를 찾는 개인용 주방 사이트의 공개 소스 트리다. Cloudflare Worker(`src/`, 진입점 `src/access-entry.js`)와 정적 화면(`public/`), D1 스키마(`migrations/`)로 되어 있다(`wrangler.jsonc`). 실제 주방 데이터 대신 작은 샘플 데이터가 들어 있고, 루트의 `.kitchen-sample-data` 표시 파일이 있으면 운영 배포를 거부한다(`.kitchen-sample-data`, `scripts/sample-data.mjs`). 운영 배포는 별도 비공개 저장소에서 한다(`scripts/sample-data.mjs` 주석). 저장소는 공개(public)이다. 코드는 2026-11-15 첫 내보내기 뒤 갱신되지 않았다(GitHub 커밋 기록). 라이선스 없음, All rights reserved(`NOTICE`).
 
 ## 2. 운영 브랜치와 배포 방식
 
@@ -70,7 +70,7 @@ GitHub Actions의 `secrets.*`·`vars.*`는 쓰지 않는다(`repo-check.yml`).
 
 ## 7. 지금 실패 중인 워크플로·눈에 띄는 문제
 
-- 실패 중인 워크플로는 없다. "Repository consistency check"의 유일한 실행(2026-11-15, `main` push)은 `skipped`였다(Actions API). 추정: 그때 저장소가 비공개여서 `if` 조건이 거짓이었다. 공개 상태에서 이 워크플로가 실제로 통과하는지는 아직 확인되지 않았다.
+- 실패 중인 워크플로는 없다. "Repository consistency check"는 2026-11-15 `main` push 때 `skipped`(그때 비공개)였고, 공개 상태의 첫 실제 실행(2026-12-12, 이 문서 PR 브랜치 push)은 `success`였다(Actions API).
 - `repo-check.yml`의 브라우저 검사 단계는 `scripts/browser-nutrition-ui-smoke.mjs`가 있을 때만 도는데, 이 트리에는 그 파일이 없어 항상 건너뛴다.
-- 이 트리는 비공개 저장소의 내보내기 스크립트로 만들어진다. 그 스크립트의 갱신 모드는 이 저장소의 `.git` 밖 파일을 모두 지우고 새 트리로 다시 채운 뒤 커밋한다. 그래서 여기에 직접 추가한 `AGENTS.md`는 다음 내보내기 갱신 때 지워진다. 남기려면 비공개 저장소의 내보내기 overlay에 넣어야 한다. 그 스크립트는 이 저장소에 없다.
+- 이 트리는 비공개 저장소의 내보내기 스크립트로 만들어진다. 그 스크립트의 갱신 모드는 이 저장소의 `.git` 밖 파일을 모두 지우고 새 트리로 다시 채운 뒤 커밋한다. 그래서 이 `AGENTS.md`는 비공개 저장소의 내보내기 overlay에도 같은 내용으로 넣어 두었다(2026-12-12) — 이 파일을 고칠 때는 그쪽도 같이 고쳐야 다음 갱신 때 되돌아가지 않는다. 그 스크립트는 이 저장소에 없다.
 - 2026-11-15 이후 갱신이 없어 운영 쪽 코드보다 뒤처졌을 수 있다(확인 못 함).
